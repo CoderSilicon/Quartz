@@ -1,0 +1,64 @@
+# =================================================================
+# QUARTZ - UNIFIED GITIGNORE
+# =================================================================
+
+# --- Systems & Compiler (C++ / Assembly) ---
+# Ignore object files and libraries
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.dylib
+*.dll
+
+# Ignore executables (The Quartz binary itself)
+*.exe
+*.out
+*.app
+compiler/quartz_bin
+compiler/qzc
+
+# Build directories
+build/
+bin/
+.cache/
+Makefile.qzc
+
+# --- Website & Signaling ---
+# Dependencies and production builds
+node_modules/
+dist/
+out/
+.next/
+.eslintcache
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# --- Environment & Secrets ---
+# Keep your signaling keys and local configs private
+.env
+.env.local
+.env.*.local
+
+# --- IDEs & System Metadata ---
+# General
+.DS_Store
+Thumbs.db
+
+# VS Code / JetBrains / Vim
+.vscode/
+.idea/
+*.swp
+*.swo
+*.suo
+*.user
+*.user.profiles
+
+# --- Project Specifics ---
+# If you generate temporary assembly files during compilation
+compiler/temp_asm/
+compiler/*.s

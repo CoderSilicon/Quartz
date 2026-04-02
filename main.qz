@@ -1,0 +1,88 @@
+import "stdio"
+
+unit Car {
+ 
+ str name = "Hayabusa";
+ int speed = 200000;
+ int architectecture = 1;
+
+ prot printUnit() -> void{
+    echo name;
+    echo speed;
+    echo architectecture;
+ } 
+
+}
+
+
+# Global Instance (Safe Initialization)
+proc main() -> int {
+    # --- Standard Output ---
+    echo "Hello world";
+
+    # --- Immutable Datatypes (Default) ---
+    str greet    = "Hello World";
+    int num      = 9;
+    uint unum    = 9; # unsigned integer
+    float decimal = 3.2;
+    bool val     = true;
+
+    # --- Mutable Primitives (?) ---
+    int? age = 100;
+    age = 180; # Direct mutation allowed via '?'
+
+    int falseAge = age #Not allowed as one value can have only one owner 
+    int realAge = 2 * age #Allowed as the value of age is being used and tranformed without creating a different identifier for same value
+
+    # --- Non-Primitive (Fixed Size, Stack-Allocated) ---
+    int[9] arr = {1, 2, 3, 4, 5, 6, 7, 8, 9}; #Size is mandatory to define
+    
+    Map<str, int> mapping = { # It is a replications of hashmap where it can be accessed via normal via mapping["key"]
+        "Key" : 0,
+        "id"  : 0
+    };
+
+    # --- Units & Crysts ---
+    Car mhayabusa = car();
+
+
+    # --- Dynamic & Heap-Allocated (Mutable by Default) ---
+    Vect<int> scores = {1, 2, 3, 4}; # they are mutable and can grow to various sizes as it is stored in Heap
+
+    # --- Lambda Expressions ---
+    # Pure logic transformations using '@'
+    @int x => x + 1;
+    @str y => str(x * x);
+
+    # --- Loops ---
+    for ( int i = 0; i <= 10; i++){
+        echo i;
+    }
+
+    
+
+    ret 0;
+}
+
+# Unary Function: Specialized for single-argument efficiency
+proc! customPrint(str x) -> str {
+    ret x;
+} 
+
+# Safe Type Checking with Pattern Matching
+proc isItString(str x) -> bool {
+    str temp = x;
+    match std::isString(temp) {
+        true  => ret true,
+        false => ret false
+    }
+}
+
+exp proc checkisPkg() -> bool{
+    if std::env() === true {
+        ret true;
+    }
+
+    ret false;
+
+}
